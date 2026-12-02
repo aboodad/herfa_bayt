@@ -1,0 +1,14 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+build/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.iml
+.idea/
+# Android
+android/app/google-services.json
+android/local.properties
+android/.gradle/
+# Firebase service account (لا ترفعه أبدًا)
+*service-account*.json
