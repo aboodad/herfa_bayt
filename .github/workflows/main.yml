@@ -1,4 +1,4 @@
-name: Build Flutter APK
+name: Build Flutter APK (Small)
 
 on:
   push:
@@ -22,7 +22,6 @@ jobs:
           distribution: 'zulu'
           java-version: '21'
 
-
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
@@ -38,11 +37,11 @@ jobs:
       - name: Get dependencies
         run: flutter pub get
 
-      - name: Build Release APK
-        run: flutter build apk --release
+      - name: Build Small Release APKs
+        run: flutter build apk --release --split-per-abi --obfuscate --split-debug-info=build/debug-info
 
-      - name: Upload APK
+      - name: Upload Small APKs
         uses: actions/upload-artifact@v4
         with:
-          name: herfa-bayt-apk
-          path: herfa_bayt/build/app/outputs/flutter-apk/app-release.apk
+          name: herfa-bayt-small-apks
+          path: herfa_bayt/build/app/outputs/flutter-apk/app-*-release.apk
